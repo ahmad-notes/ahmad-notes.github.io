@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#EEF0F7">
+<!-- Only this app's own files may run here; the only outside address it may talk to is its own Supabase storage. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data: https://zfoixlgobgkwavdmaqcf.supabase.co; media-src 'self' blob: https://zfoixlgobgkwavdmaqcf.supabase.co; connect-src 'self' https://zfoixlgobgkwavdmaqcf.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Notes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="note-icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- The icons, drawn once and reused everywhere with <use> -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 01-7.1-7.1l8.6-8.6a3.4 3.4 0 014.8 4.8l-8.5 8.5a1.7 1.7 0 01-2.4-2.4l7.8-7.8"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5l1.5 1.5L8 5M4 12.5l1.5 1.5L8 11M4 18.5l1.5 1.5L8 17M11 7h9M11 13h9M11 19h9"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M7 19c1-2 1.5-4 1.5-7a3.5 3.5 0 017 0c0 3-.3 5-1 7M5 15c.3-1 .5-2 .5-3a6.5 6.5 0 0113 0c0 1.5 0 3-.3 4.5M12 12c0 3-.5 6-1.8 8.5"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-14.3 4.9M4 12a8 8 0 0114.3-4.9M18 3v4.5h-4.5M6 21v-4.5h4.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a1 1 0 00-1 1v14a1 1 0 001 1h4M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 9h10a5 5 0 010 10H9M8 5L4 9l4 4"/></symbol>
+</svg>
+
+<!-- Login -->
+<main id="login" hidden>
+  <img src="icon.svg" alt="" width="64" height="64">
+  <h1>Notes</h1>
+  <p class="lead">Your notes, on every device.</p>
+  <form id="loginForm">
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+    <button class="primary" type="submit">Log in</button>
+    <button id="signup" type="button" hidden>Create my account</button>
+    <button id="forgot" type="button" class="link">I forgot my password</button>
+    <p id="loginMsg" role="status"></p>
+  </form>
+  <div id="leftover" hidden>
+    <p>Some notes from the last login were never sent to the cloud. They are still on this device. Log in to send them.</p>
+    <button id="leftoverRemove" class="danger" type="button">Remove them from this device</button>
+  </div>
+  <form id="newPassForm" hidden>
+    <p>Choose a new password.</p>
+    <label>New password <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button class="primary" type="submit">Save new password</button>
+    <p id="newPassMsg" role="status"></p>
+  </form>
+</main>
+
+<!-- Notes list -->
+<main id="app" hidden>
+  <h1 class="sr-only">Notes</h1>
+  <header>
+    <label class="search">
+      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Search notes" aria-label="Search notes" dir="auto">
+    </label>
+    <button id="menuBtn" class="icon" aria-label="Menu" title="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </header>
+  <button id="new" class="fab" aria-label="New note" title="New note"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+  <div id="lockAsk" hidden>
+    <svg class="i" aria-hidden="true"><use href="#i-finger"/></svg>
+    <span>Lock the app with your fingerprint?</span>
+    <button id="lockYes" class="primary">Turn on</button>
+    <button id="lockNo">Not now</button>
+  </div>
+  <div id="chips" role="group" aria-label="Show"></div>
+  <div id="list"></div>
+  <p id="empty" hidden>No notes here yet. Tap + to write one.</p>
+</main>
+
+<!-- One note -->
+<section id="editor" hidden aria-label="Note" tabindex="-1">
+  <div class="bar">
+    <button id="back" class="icon" aria-label="Back" title="Back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <span id="saved"></span>
+    <button id="keep" class="primary" hidden>Save note</button>
+    <button id="share" class="icon" aria-label="Share or copy this note" title="Share or copy"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></button>
+    <button id="pin" class="icon" aria-label="Pin" title="Pin" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></button>
+    <button id="trash" class="icon" aria-label="Move to trash" title="Move to trash"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button>
+  </div>
+  <div id="page">
+  <input id="title" placeholder="Title" aria-label="Title" dir="auto">
+  <textarea id="body" placeholder="Write here…" aria-label="Note text" dir="auto"></textarea>
+  <ul id="items" hidden></ul>
+  <button id="addItem" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Add item</span></button>
+  <div id="links" role="group" aria-label="Links in this note"></div>
+  <div id="files"></div>
+  <div class="meta" id="details" hidden>
+    <label>Folder <input id="folder" list="folders" placeholder="None" dir="auto"></label>
+    <datalist id="folders"></datalist>
+    <label>Tags <input id="tags" placeholder="work, ideas" dir="auto"></label>
+    <div id="colors" role="group" aria-label="Colour"></div>
+  </div>
+  </div>
+  <div id="editTools" class="tools">
+    <button id="attach"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>File</span></button>
+    <button id="photo"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Photo</span></button>
+    <button id="record"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Record</span></button>
+    <button id="toList"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>List</span></button>
+    <button id="detailsBtn" aria-expanded="false" aria-controls="details"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg><span>Details</span></button>
+  </div>
+  <div id="trashTools" class="tools" hidden>
+    <button id="restore"><svg class="i" aria-hidden="true"><use href="#i-restore"/></svg><span>Restore</span></button>
+    <button id="destroy" class="danger">Delete forever</button>
+  </div>
+  <input id="pickFile" type="file" multiple hidden>
+  <input id="pickPhoto" type="file" accept="image/*" hidden>
+</section>
+
+<!-- Menu -->
+<div id="menu" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <p id="status"></p>
+    <button id="syncNow"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg><span>Check for new notes</span></button>
+    <button id="lockToggle" hidden><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>Turn on fingerprint lock</span></button>
+    <button id="install" hidden><svg class="i" aria-hidden="true"><use href="#i-install"/></svg><span>Install the app</span></button>
+    <button id="backup"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Download a backup</span></button>
+    <button id="logout" class="danger"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg><span>Log out</span></button>
+    <button id="closeMenu" class="primary">Close</button>
+    <p id="version"></p>
+  </div>
+</div>
+
+<!-- A photo, full screen -->
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <img id="viewerImg" alt="">
+  <button id="viewerClose" class="icon" aria-label="Close photo"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+
+<!-- Fingerprint lock -->
+<div id="lock" hidden role="dialog" aria-modal="true" aria-label="Locked">
+  <div class="mark"><svg class="i" aria-hidden="true"><use href="#i-finger"/></svg></div>
+  <h1>Notes are locked</h1>
+  <button id="unlock" class="primary">Unlock with fingerprint</button>
+  <button id="lockUsePass" class="link">Use my password</button>
+  <form id="lockPassForm" hidden>
+    <label>Password <input id="lockPassword" type="password" autocomplete="new-password" required></label>
+    <button class="primary" type="submit">Unlock</button>
+  </form>
+  <p id="lockMsg" role="status"></p>
+</div>
+
+<div id="toast" hidden><span id="toastMsg"></span><button id="toastAct" hidden></button></div>
+<div id="say" class="sr-only" role="status"></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

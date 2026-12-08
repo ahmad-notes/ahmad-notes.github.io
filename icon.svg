@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- full-bleed indigo, so Android can cut it to any shape; the note sits inside the safe middle area -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4747C8"/>
+      <stop offset="1" stop-color="#2C2C93"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(1.2) translate(-256 -256)">
+  <!-- a sheet of paper with a folded corner -->
+  <path d="M164 128h134l66 66v178a12 12 0 0 1-12 12H164a12 12 0 0 1-12-12V140a12 12 0 0 1 12-12z" fill="#FFFFFF"/>
+  <path d="M298 128v54a12 12 0 0 0 12 12h54z" fill="#C9C9F2"/>
+  <!-- written lines, and one ticked line -->
+  <g stroke="#161A33" stroke-width="16" stroke-linecap="round" fill="none">
+    <path d="M196 236h120"/>
+    <path d="M196 280h120"/>
+    <path d="M196 324h52"/>
+  </g>
+  <path d="M276 330l16 16 32-36" stroke="#3D3DB8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>
